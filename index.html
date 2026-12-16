@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEyUlEQVR4Xu3dz2sUZxjA8XeHkmTThNQkS1OR/Jg1HvQYeijtRXuS9iIRPIhiezFF9CIIvRd/RHopBNo/oJCWIq1JD5bS0oN4CHowHkRhSdJIL7q62xqTNE1KWFjCzszCQ5535n3X7+cPmJ1598l3XsdsNnfo4JgB4gQsC5IwHGA4IEc5QDkgRzlAOSBHOUA5IEc5QDkgRzlAOSBHOUA5IEc5QDkgRzlAOSBHOUA5IEc5QDkgRzmQ6I0U1mbuzmwKr/Iaeve9j61edc7qJ94YixTYGxFbw7FzLOyd/WvO9iJbGY76STMWKbC32vobUnvnilj1n0D1m7j+cNTQjDRZWm3l4agNr6VzRRO1NdeNh/JwoJVoDgfZyJZ6PDSHAy2G4UAihgMMB+QoBygH5CgHKAfkKAcoB+QoBygH5CgHKAfkKAcoB+QoBygH5CgHKAfkKAcoB+QoBygH5CgHEqXxl33suf3Hjba2NnvH370vLn/108wvuz9OJigH2HNAjnKAckDO7w3p9S+/CQJX4tfV1Xn+3Cfyt8Bdfg/HjzdvubO0hf7e6HD8t7npzhlKufJj1wpyuehVbDEcMMYEQdxw+Lw0lENNkItZzE3KAWNM7LPa9fV//V0cyqEmn2+PHmt1dU3tBVLHcKjJ5zvihmNV7QVSx3Co6WiPKcfa2rraC6SO4VDTEVcOhgPbenq6owtRqVT9XR3KoabQ39dwrK2trecvGA6Y7cfnDctQrf6zsbHh79pQDjX9keEol5+rHT0LDIea6HA8K79QO3oWGA410dtKmeGAMaazM9/Xt6dhKZaf/OX14lAOHeHIYC7yX/aLS090jp4RhkNHODIYPdDCwp86R88Iw6GjWByKHohyYFs40jgcT5+WX75c8Xp1KIeOYth4W/E9G8Y4/wvGw0P7jhx+X+cNtCYIgkKh8dl5d/ebn5450fw1p7+/ubLyytp57Zbrv30ehkOfnT2126vMwoHR8MBo2PyVZ37+1eXh4LaCRAwHGA7IUQ4kcn1D+tvvt2vfwo30UQ6w54Ac5QDlgBzlAOWAHOVAItefczSxvzg8MFBw/L2tVP6ef/DQ8ZNM4vFwHB//aPzYUcfX/e69+Ylznzt+kkm4rYDhgBzlAOWAnMcb0quTU1cnp+SXbNH0t1PFMOYzCp7itgJuK5CjHKAckKMcoByQoxygHJDz+CFYb+9be995W37JFsX+hWt/eTwcHx754NLFCX+X3n3sOcCeA3KUA5QDch5vSGMdPzGxuLQsXwfE4LYCbiuQoxygHJCjHKAckKMcoByQoxxI1GpPSH/47msH3+1Hj0snT19w8MSaoxxgzwE5ygHKATmPN6R3792/cs2tT9knqVSr8rcmex4PR6m0VCotZb+ErYs9B9hzQI5ygHJAjnKAckCOcoByQI5ygHJATrMctS+AnbszKz8NKKitvOLX8GoOB1qM8nAQj6yoZ8MY7eGo4+aSJhuTYWU46vc85iMd9tY5d+jgmI1r2HnGilsk7FRfZEsrbGs4auwNNeosTYYxloeDEbHK3ljU2C0HvKb8T1m0EoYDiRgOMByQoxygHJCjHKAckKMcoByQoxygHJCjHKAckKMcoByQoxygHJCjHKAckKMcoByQoxxI9D/1idwBlI6qnQAAAABJRU5ErkJggg==">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="글감">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>오늘의 글감</title>
+<meta name="claude:search" content="하루 여덟 번(오전 7시부터 밤 11시까지) 시간대마다 다른 단어와 어울리는 문장을 받아 짧은 글을 쓰는 글쓰기 도구입니다. 원고지 칸에 단어가 놓이고, 필명을 정해 글을 저장하고, 쓴 글 목록을 보고, 공개 카드로 만들어 복사할 수 있습니다. 일일 글감, 글쓰기 습관 앱, 필사 앱과 비슷합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* 구도: 원고지 격자 위에 오늘의 단어를 한 글자씩 올리고, 아래로 문장 → 글쓰기 칸이 이어지는 한 칼럼 */
+:root{
+  --paper:#F3F5F2; --card:#FFFFFF; --ink:#1C2A39; --muted:#5C6B78; --line:#CBD5CE;
+  --grid:#5F8F7F; --stamp:#C2402A; --soft:#E6ECE7;
+  --serif:"Gowun Batang","Noto Serif KR",serif; --sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#111920; --card:#18222B; --ink:#E6EDF2; --muted:#9AABB8; --line:#2B3945;
+  --grid:#78B09E; --stamp:#E6745C; --soft:#1E2A34; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --paper:#111920; --card:#18222B; --ink:#E6EDF2; --muted:#9AABB8; --line:#2B3945;
+  --grid:#78B09E; --stamp:#E6745C; --soft:#1E2A34; color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-text-size-adjust:100%}
+button,input,textarea{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0;text-wrap:balance}
+:focus-visible{outline:2px solid var(--grid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 64px;display:flex;flex-direction:column;gap:20px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--serif);font-weight:700;font-size:20px;letter-spacing:.02em}
+.tabs{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:999px}
+.tab{border:0;background:transparent;padding:6px 16px;border-radius:999px;cursor:pointer;color:var(--muted);font-weight:500;font-size:14px}
+.tab[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.streak{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.dots{display:flex;gap:5px}
+.dot{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--line)}
+.dot.on{background:var(--grid);border-color:var(--grid)}
+.dot.today{border-color:var(--stamp)}
+.dot.today.on{background:var(--stamp)}
+.streak b{color:var(--ink);font-weight:600}
+</style>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">오늘의 글감</div>
+    <div class="tabs" role="tablist" aria-label="화면 선택">
+      <button class="tab" id="tab-write" role="tab" aria-selected="true">글쓰기</button>
+      <button class="tab" id="tab-mine" role="tab" aria-selected="false">내 글</button>
+    </div>
+  </header>
+  <div class="streak" id="streak" aria-live="polite"></div>
+
+  <main id="view-write" style="display:flex;flex-direction:column;gap:20px">
+
+<style>
+.datebar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.datebar .d{display:flex;align-items:center;gap:10px}
+.stamp{display:inline-block;border:1.5px solid var(--stamp);color:var(--stamp);font-size:12px;font-weight:600;padding:1px 8px;border-radius:3px;transform:rotate(-3deg)}
+.navbtn{border:1px solid var(--line);background:var(--card);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:16px;line-height:1;color:var(--ink)}
+.navbtn:disabled{opacity:.35;cursor:default}
+.datetxt{font-size:15px;color:var(--muted)}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px 16px 20px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.cells{display:flex;flex-wrap:wrap}
+.cell{width:clamp(56px,16vw,88px);height:clamp(56px,16vw,88px);border:1.5px solid var(--grid);margin-right:-1.5px;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:clamp(34px,10vw,56px);position:relative;background:
+  linear-gradient(var(--soft),var(--soft)) center/1px 100% no-repeat,
+  linear-gradient(var(--soft),var(--soft)) center/100% 1px no-repeat}
+.mean{font-size:15px;color:var(--muted)}
+.mean b{font-weight:600;color:var(--ink)}
+.lines{display:flex;flex-direction:column;gap:10px;width:100%}
+.line{display:block;width:100%;text-align:left;border:0;border-left:3px solid var(--grid);background:var(--soft);padding:10px 14px;border-radius:0 6px 6px 0;font-family:var(--serif);font-size:17px;line-height:1.75;cursor:pointer;color:var(--ink)}
+.line:hover{border-left-color:var(--stamp)}
+.line small{display:block;font-family:var(--sans);font-size:12px;color:var(--muted);margin-top:2px}
+.ask{font-size:15px;color:var(--ink);padding-top:2px}
+.ask span{color:var(--stamp);font-weight:600;margin-right:6px}
+</style>
+    <div class="datebar">
+      <button class="navbtn" id="prev" aria-label="이전 날 글감">‹</button>
+      <div class="d"><span class="datetxt" id="datetxt"></span><span class="stamp" id="stamp" hidden>오늘</span></div>
+      <button class="navbtn" id="next" aria-label="다음 날 글감">›</button>
+    </div>
+    <div class="slots" id="slots" role="group" aria-label="시간대별 글감"></div>
+    <section class="hero" aria-label="오늘의 단어">
+      <div class="cells" id="cells" aria-hidden="true"></div>
+      <h1 class="visually" id="wordtxt" style="position:absolute;left:-9999px">글감</h1>
+      <p class="mean" id="mean"></p>
+      <div class="lines" id="lines"></div>
+      <figure class="quote" id="quote" hidden></figure>
+      <p class="ask" id="ask"></p>
+    </section>
+
+<style>
+.write{background:var(--card);border:1px solid var(--line);border-radius:6px;display:flex;flex-direction:column}
+.write label{padding:14px 16px 0;font-size:13px;color:var(--muted)}
+#text{width:100%;min-height:260px;border:0;background:transparent;resize:vertical;padding:8px 16px 14px;font-family:var(--serif);font-size:18px;line-height:2;color:var(--ink);
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(2em - 1px),var(--soft) calc(2em - 1px),var(--soft) 2em);background-attachment:local}
+#text:focus{outline:none}
+.meter{height:3px;background:var(--soft)}
+.meter i{display:block;height:100%;width:0;background:var(--grid);transition:width .2s}
+.meter.done i{background:var(--stamp)}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px}
+.count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 18px;cursor:pointer;font-size:14px;font-weight:500;color:var(--ink)}
+.btn:hover{border-color:var(--grid)}
+.btn.main{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.warn{color:var(--stamp);border-color:var(--stamp)}
+.note{font-size:13px;color:var(--muted)}
+.who{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.who input{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:6px 10px;font-size:14px;width:160px}
+</style>
+    <section class="write">
+      <label for="text">오늘의 글 (문장을 눌러 시작하거나, 단어만 보고 자유롭게)</label>
+      <textarea id="text" placeholder="이 단어를 보고 떠오르는 장면, 사람, 기분을 한두 문장부터 적어 보세요."></textarea>
+      <div class="meter" id="meter"><i></i></div>
+      <div class="tools">
+        <span class="count" id="count">0자 / 목표 200자</span>
+        <div class="btns">
+          <button class="btn" id="copy">제출용 복사</button>
+          <button class="btn" id="share-btn">공개하기</button>
+          <button class="btn main" id="save">저장하기</button>
+        </div>
+      </div>
+    </section>
+    <section class="me" aria-label="내 정보">
+      <div class="row"><label for="pen">필명</label><input id="pen" maxlength="12" autocomplete="off" placeholder="예: 느린 노을"><button type="button" class="btn sm" id="penpick">필명 추천</button></div>
+      <p class="hint">공개 카드에는 필명만 들어가요. 본명이나 학번은 쓰지 마세요.</p>
+      <div class="row"><label for="name">이름 (선택)</label><input id="name" maxlength="20" autocomplete="off" placeholder="제출용 복사에만 들어가요"></div>
+    </section>
+    <p class="note" id="msg" aria-live="polite"></p>
+  </main>
+
+  <main id="view-mine" style="display:none;flex-direction:column;gap:16px">
+<style>
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px;text-align:center}
+.sum b{display:block;font-family:var(--serif);font-size:26px;font-variant-numeric:tabular-nums}
+.sum span{font-size:12px;color:var(--muted)}
+.entry{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.entry header{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.entry .w{font-family:var(--serif);font-weight:700;font-size:20px}
+.entry .dt{font-size:12px;color:var(--muted)}
+.entry .body{font-family:var(--serif);font-size:16px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.entry .acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn.sm{padding:4px 12px;font-size:13px}
+.empty{padding:32px 16px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:6px}
+</style>
+    <div class="sum" id="sum"></div>
+    <div class="chips" id="chips" role="group" aria-label="글 보기 구분"></div>
+    <div id="list" style="display:flex;flex-direction:column;gap:12px"></div>
+  </main>
+</div>
+
+<style>
+.quote[hidden],.modal[hidden]{display:none}
+.quote{margin:0;width:100%;border-top:1px dashed var(--line);padding-top:14px;display:flex;flex-direction:column;gap:4px}
+.quote .tag{font-size:12px;color:var(--stamp);font-weight:600}
+.quote blockquote{margin:0;font-family:var(--serif);font-size:18px;line-height:1.8}
+.quote figcaption{font-size:13px;color:var(--muted)}
+.me{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.me .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.me label{font-size:13px;color:var(--muted);min-width:64px}
+.me input{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:6px 10px;font-size:14px;flex:1;min-width:140px;max-width:260px}
+.hint{font-size:12px;color:var(--muted)}
+.penchip{border:1px solid var(--line);border-radius:999px;padding:0 10px;font-size:12px;color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 14px;font-size:13px;cursor:pointer;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.badge{display:inline-block;font-family:var(--sans);font-size:11px;font-weight:600;color:var(--stamp);border:1px solid var(--stamp);border-radius:3px;padding:0 6px;vertical-align:middle;margin-left:6px}
+.modal{position:fixed;inset:0;background:rgba(10,18,26,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+.mbox{background:var(--card);border-radius:8px;max-width:520px;width:100%;max-height:90vh;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.mbox h2{font-size:16px}
+.pcard{border:1.5px solid var(--grid);padding:18px 16px;display:flex;flex-direction:column;gap:10px;background:var(--paper)}
+.pcard .pw{font-family:var(--serif);font-weight:700;font-size:28px}
+.pcard .pd{font-size:12px;color:var(--muted)}
+.pcard .pb{font-family:var(--serif);font-size:16px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.pcard .pp{font-family:var(--serif);text-align:right;color:var(--stamp)}
+.mnote{font-size:13px;color:var(--muted)}
+.mstate{font-size:13px;min-height:1.4em}
+.slots{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.sl{flex:0 0 auto;position:relative;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;color:var(--muted);font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:6px}
+.sl[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sl em{font-style:normal;font-size:10px;font-weight:600;color:var(--stamp);border:1px solid var(--stamp);border-radius:3px;padding:0 4px}
+.sl[aria-pressed="true"] em{color:var(--paper);border-color:var(--paper)}
+.sd{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--grid)}
+.sl[aria-pressed="true"] .sd{background:var(--paper)}
+</style>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mtitle">
+  <div class="mbox">
+    <h2 id="mtitle">공개 카드</h2>
+    <div class="pcard"><div class="pw" id="m-word"></div><div class="pd" id="m-date"></div><div class="pb" id="m-body"></div><div class="pp" id="m-pen"></div></div>
+    <p class="mnote">카드를 복사해 학급 게시판이나 단체방에 붙여 넣으면 공개돼요. 이 페이지가 자동으로 다른 사람에게 보여 주지는 않아요.</p>
+    <p class="mstate" id="m-state" aria-live="polite"></p>
+    <div class="btns"><button class="btn main" id="m-copy">복사하고 공개로 표시</button><button class="btn warn" id="m-unpub" hidden>공개 취소</button><button class="btn" id="m-close">닫기</button></div>
+  </div>
+</div>
+<script>
+fetch("words.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(WJ){
+  /* [단어, 뜻, 문장1, 문장2, 질문] — 문장은 이 도구를 위해 새로 쓴 것입니다. 아래에 같은 모양으로 더하면 글감이 늘어납니다. */
+  var WORDS=WJ.map(function(o){var r=[o.w,o.m,o.s1,o.s2,o.q];if(o.quote)r.push([o.quote,o.src]);return r});
+  var N=WORDS.length;
+
+  var KEY="geulgam.v1", GOAL=200;
+  var SLOTS=[7,9,12,14,16,19,21,23];
+  var db;
+  try{db=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){db=null}
+  if(!db||typeof db!=="object")db={name:"",pen:"",entries:{}};
+  if(!db.entries)db.entries={};
+  if(typeof db.pen!=="string")db.pen="";
+  if(typeof db.name!=="string")db.name="";
+  function persist(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
+
+  function pad(n){return n<10?"0"+n:""+n}
+  function ymd(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+  function parse(s){var p=s.split("-").map(Number);return new Date(p[0],p[1]-1,p[2])}
+  function addDays(s,n){var d=parse(s);d.setDate(d.getDate()+n);return ymd(d)}
+  function dayNum(s){var p=s.split("-").map(Number);return Math.floor((Date.UTC(p[0],p[1]-1,p[2])-Date.UTC(2026,0,1))/864e5)}
+  /* 글 한 편의 키: 날짜#시간대번호. 시간대 도입 전에 쓴 글은 날짜만 있는 키(번호 -1)로 남아 있습니다. */
+  function keyOf(d,s){return s<0?d:d+"#"+s}
+  function datePart(k){return k.slice(0,10)}
+  function slotPart(k){var i=k.indexOf("#");return i<0?-1:+k.slice(i+1)}
+  /* 단어 배정: 2026-12-16부터는 WORDS를 앞에서부터 차례로 하나씩 씁니다(시간대 8개 × 날짜).
+     새 단어는 배열 맨 끝에 덧붙이기만 하므로 이미 배정된 날의 단어는 바뀌지 않고, 다 쓰기 전까지 겹치지 않습니다.
+     그 전 날짜는 예전 방식(첫 99개 단어를 섞어 쓰기)을 그대로 씁니다. */
+  var EPOCH=dayNum("2026-12-16"), LEGACY_N=99;
+  function wordForKey(k){
+    var n=dayNum(datePart(k)),s=slotPart(k);
+    if(n<EPOCH){
+      var idx=(s<0?n:n*SLOTS.length+s)*37;
+      return WORDS[((idx%LEGACY_N)+LEGACY_N)%LEGACY_N];
+    }
+    var j=(n-EPOCH)*SLOTS.length+(s<0?0:s);
+    return WORDS[j%N];
+  }
+  var DOW=["일","월","화","수","목","금","토"];
+  function dlabel(s){var d=parse(s);return d.getFullYear()+"년 "+(d.getMonth()+1)+"월 "+d.getDate()+"일 "+DOW[d.getDay()]+"요일"}
+  function label(k){var s=slotPart(k);return dlabel(datePart(k))+(s>=0?" · "+SLOTS[s]+"시":"")}
+  function short(s){var d=parse(s);return d.getFullYear()+"."+pad(d.getMonth()+1)+"."+pad(d.getDate())}
+  function currentSlot(){
+    var n=new Date(),m=n.getHours()*60+n.getMinutes();
+    for(var i=SLOTS.length-1;i>=0;i--){if(m>=SLOTS[i]*60-10)return i}
+    return 0;
+  }
+
+  var today=ymd(new Date()), curDate=today, curSlot=currentSlot();
+  function curKey(){return keyOf(curDate,curSlot)}
+  var $=function(id){return document.getElementById(id)};
+  var text=$("text"),msg=$("msg"),timer;
+
+  function say(t){msg.textContent=t;clearTimeout(say.t);say.t=setTimeout(function(){msg.textContent=""},3600)}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+  function isSavedDay(d){
+    return Object.keys(db.entries).some(function(k){return datePart(k)===d&&db.entries[k]&&db.entries[k].saved});
+  }
+  function streak(){
+    var s=isSavedDay(today)?today:addDays(today,-1),n=0;
+    while(isSavedDay(s)){n++;s=addDays(s,-1)}
+    return n;
+  }
+  function renderStreak(){
+    var h='<div class="dots" aria-hidden="true">';
+    for(var i=13;i>=0;i--){var s=addDays(today,-i);h+='<span class="dot'+(isSavedDay(s)?' on':'')+(s===today?' today':'')+'"></span>'}
+    h+='</div>';
+    var n=streak();
+    h+='<span>'+(n>0?'<b>'+n+'일</b> 연속으로 썼어요':'오늘 한 줄부터 시작해요')+'</span>';
+    if(db.pen)h+='<span class="penchip">필명 · '+esc(db.pen)+'</span>';
+    $("streak").innerHTML=h;
+  }
+  function renderSlots(){
+    var cs=currentSlot(),h="";
+    SLOTS.forEach(function(hr,i){
+      var e=db.entries[keyOf(curDate,i)];
+      h+='<button type="button" class="sl" data-s="'+i+'" aria-pressed="'+(curSlot===i)+'">'+hr+'시'+(e&&e.saved?'<i class="sd" aria-label="저장함"></i>':'')+(curDate===today&&i===cs?'<em>지금</em>':'')+'</button>';
+    });
+    if(db.entries[curDate]){
+      h+='<button type="button" class="sl" data-s="-1" aria-pressed="'+(curSlot<0)+'">이전 글</button>';
+    }
+    $("slots").innerHTML=h;
+  }
+
+  function renderDay(){
+    var k=curKey(), w=wordForKey(k);
+    $("datetxt").textContent=dlabel(curDate);
+    $("stamp").hidden=curDate!==today;
+    $("next").disabled=curDate>=today;
+    renderSlots();
+    var c="";
+    Array.from(w[0]).forEach(function(ch){c+='<div class="cell">'+esc(ch)+'</div>'});
+    $("cells").innerHTML=c;
+    $("wordtxt").textContent=w[0];
+    $("mean").innerHTML='<b>'+esc(w[0])+'</b> · '+esc(w[1]);
+    $("lines").innerHTML=[2,3].map(function(i){
+      return '<button type="button" class="line" data-s="'+esc(w[i])+'">'+esc(w[i])+'<small>눌러서 글의 첫 문장으로 가져오기</small></button>';
+    }).join("");
+    var q=$("quote");
+    if(w[5]){
+      q.hidden=false;
+      q.innerHTML='<span class="tag">책·영화 속 한 문장</span><blockquote>'+esc(w[5][0])+'</blockquote><figcaption>— '+esc(w[5][1])+'</figcaption>';
+    }else{q.hidden=true;q.innerHTML=""}
+    $("ask").innerHTML='<span>질문</span>'+esc(w[4]);
+    var e=db.entries[k];
+    text.value=e?e.text:"";
+    $("pen").value=db.pen||"";
+    $("name").value=db.name||"";
+    updateCount();
+    updateSave();
+  }
+  function updateCount(){
+    var n=text.value.length;
+    $("count").textContent=n+"자 / 목표 "+GOAL+"자";
+    var p=Math.min(100,Math.round(n/GOAL*100));
+    $("meter").firstElementChild.style.width=p+"%";
+    $("meter").className="meter"+(n>=GOAL?" done":"");
+  }
+  function updateSave(){
+    var e=db.entries[curKey()];
+    $("save").textContent=e&&e.saved?"다시 저장하기":"저장하기";
+    $("share-btn").textContent=e&&e.public?"공개 카드 보기":"공개하기";
+  }
+  function store(saved){
+    var k=curKey(), t=text.value, e=db.entries[k]||{};
+    if(!t.trim()&&!saved){ if(db.entries[k]&&!db.entries[k].saved)delete db.entries[k]; persist(); return }
+    e.text=t; e.word=wordForKey(k)[0];
+    if(saved){e.saved=true;e.at=Date.now()}
+    db.entries[k]=e; persist();
+  }
+
+  $("slots").addEventListener("click",function(ev){
+    var b=ev.target.closest(".sl");if(!b)return;
+    store(false);curSlot=+b.getAttribute("data-s");renderDay();
+  });
+  $("lines").addEventListener("click",function(ev){
+    var b=ev.target.closest(".line"); if(!b)return;
+    var s=b.getAttribute("data-s");
+    text.value=text.value.trim()?s+"\n"+text.value:s+" ";
+    text.focus(); text.setSelectionRange(text.value.length,text.value.length);
+    updateCount(); store(false);
+  });
+  text.addEventListener("input",function(){
+    updateCount(); clearTimeout(timer);
+    timer=setTimeout(function(){store(false)},400);
+  });
+  $("name").addEventListener("input",function(){db.name=this.value;persist()});
+  $("pen").addEventListener("input",function(){db.pen=this.value.trim();persist();renderStreak()});
+  var ADJ=["느린","푸른","작은","조용한","따뜻한","먼","하얀","낮은","깊은","환한","서툰","오래된","다정한","맑은"];
+  var NOUN=["노을","서랍","우산","등대","새벽","징검다리","나침반","골목","연필","창가","책갈피","바람","낙엽","별똥별"];
+  $("penpick").addEventListener("click",function(){
+    var a=ADJ[Math.floor(Math.random()*ADJ.length)],n=NOUN[Math.floor(Math.random()*NOUN.length)];
+    db.pen=a+" "+n; $("pen").value=db.pen; persist(); renderStreak();
+    say("필명 ‘"+db.pen+"’을(를) 골랐어요. 마음에 안 들면 다시 눌러 보세요.");
+  });
+  $("save").addEventListener("click",function(){
+    if(!text.value.trim()){say("한 줄이라도 적고 저장해 주세요.");text.focus();return}
+    store(true); updateSave(); renderSlots(); renderStreak(); say("저장했어요. ‘내 글’에서 다시 볼 수 있어요.");
+  });
+
+  function copyText(t,done){
+    function fallback(){
+      var ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";
+      document.body.appendChild(ta);ta.select();var ok=false;
+      try{ok=document.execCommand("copy")}catch(e){}
+      document.body.removeChild(ta);done(ok);
+    }
+    try{ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true)},fallback)} else fallback() }catch(e){fallback()}
+  }
+  function pack(k,e){
+    var who=db.name?db.name+(db.pen?" ("+db.pen+")":""):(db.pen||"");
+    var s=slotPart(k);
+    var head="["+short(datePart(k))+(s>=0?" "+SLOTS[s]+"시":"")+" · "+(e.word||wordForKey(k)[0])+"]";
+    return head+(who?"\n"+who:"")+"\n\n"+e.text;
+  }
+  function cardText(k,e){
+    return "「"+(e.word||wordForKey(k)[0])+"」 · "+short(datePart(k))+"\n\n"+e.text.trim()+"\n\n— "+db.pen;
+  }
+  $("copy").addEventListener("click",function(){
+    if(!text.value.trim()){say("복사할 글이 아직 없어요.");return}
+    var k=curKey();
+    copyText(pack(k,{text:text.value,word:wordForKey(k)[0]}),function(ok){say(ok?"제출용으로 복사했어요. 이름과 필명이 함께 들어가요.":"복사하지 못했어요. 글을 직접 선택해 복사해 주세요.")});
+  });
+
+  /* 공개 카드 */
+  var shareKey=null;
+  function closeShare(){$("modal").hidden=true;shareKey=null}
+  function openShare(k){
+    var e=db.entries[k];
+    if(!e||!e.text||!e.text.trim()){say("공개할 글이 아직 없어요.");return}
+    if(!db.pen){
+      say("공개할 때는 본명 대신 필명을 써요. 필명을 먼저 정해 주세요.");
+      if(vW.style.display==="none"){show("write")}
+      $("pen").focus();return;
+    }
+    shareKey=k;
+    $("m-word").textContent=e.word||wordForKey(k)[0];
+    $("m-date").textContent=label(k);
+    $("m-body").textContent=e.text.trim();
+    $("m-pen").textContent="— "+db.pen;
+    $("m-state").textContent=e.public?"공개한 글이에요. 다시 복사하거나 공개를 취소할 수 있어요.":"";
+    $("m-unpub").hidden=!e.public;
+    $("modal").hidden=false;
+    $("m-copy").focus();
+  }
+  $("share-btn").addEventListener("click",function(){
+    if(text.value.trim()){store(false)}
+    openShare(curKey());
+  });
+  $("m-close").addEventListener("click",closeShare);
+  $("modal").addEventListener("click",function(ev){if(ev.target===this)closeShare()});
+  document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&!$("modal").hidden)closeShare()});
+  $("m-copy").addEventListener("click",function(){
+    var k=shareKey; if(!k)return;
+    var e=db.entries[k];
+    copyText(cardText(k,e),function(ok){
+      if(ok){e.public=true;e.publicAt=Date.now();persist();$("m-state").textContent="복사했고 ‘공개’로 표시했어요. 학급 게시판이나 단체방에 붙여 넣으세요.";$("m-unpub").hidden=false;updateSave();if(vM.style.display!=="none")renderMine()}
+      else{$("m-state").textContent="복사하지 못했어요. 카드의 글을 직접 선택해 복사해 주세요."}
+    });
+  });
+  $("m-unpub").addEventListener("click",function(){
+    var k=shareKey; if(!k)return;
+    db.entries[k].public=false; persist(); updateSave();
+    $("m-state").textContent="공개 표시를 지웠어요. 이미 다른 곳에 붙여 넣은 글은 그곳에서 직접 지워야 해요.";
+    $("m-unpub").hidden=true;
+    if(vM.style.display!=="none")renderMine();
+  });
+
+  $("prev").addEventListener("click",function(){store(false);curDate=addDays(curDate,-1);if(curSlot<0)curSlot=currentSlot();renderDay()});
+  $("next").addEventListener("click",function(){if(curDate<today){store(false);curDate=addDays(curDate,1);if(curSlot<0)curSlot=currentSlot();renderDay()}});
+
+  var tabW=$("tab-write"),tabM=$("tab-mine"),vW=$("view-write"),vM=$("view-mine");
+  function show(which){
+    var m=which==="mine";
+    store(false);
+    vW.style.display=m?"none":"flex"; vM.style.display=m?"flex":"none";
+    tabW.setAttribute("aria-selected",String(!m)); tabM.setAttribute("aria-selected",String(m));
+    if(m)renderMine(); else renderDay();
+    renderStreak();
+  }
+  tabW.addEventListener("click",function(){show("write")});
+  tabM.addEventListener("click",function(){show("mine")});
+
+  var pendingDel=null, filter="all";
+  function renderMine(){
+    var keys=Object.keys(db.entries).filter(function(k){var e=db.entries[k];return e&&e.text&&e.text.trim()}).sort().reverse();
+    var pub=keys.filter(function(k){return db.entries[k].public}).length;
+    var dayset={};keys.forEach(function(k){if(db.entries[k].saved)dayset[datePart(k)]=1});
+    var chars=keys.reduce(function(a,k){return a+db.entries[k].text.length},0);
+    $("sum").innerHTML='<div><b>'+Object.keys(dayset).length+'</b><span>쓴 날</span></div><div><b>'+streak()+'</b><span>연속 일수</span></div><div><b>'+chars.toLocaleString("ko-KR")+'</b><span>쓴 글자</span></div>';
+    var opts=[["all","전체",keys.length],["pub","공개",pub],["priv","나만 보기",keys.length-pub]];
+    $("chips").innerHTML=opts.map(function(o){
+      return '<button type="button" class="chip" data-f="'+o[0]+'" aria-pressed="'+(filter===o[0])+'">'+o[1]+' '+o[2]+'</button>';
+    }).join("");
+    var shown=keys.filter(function(k){var p=!!db.entries[k].public;return filter==="all"||(filter==="pub"?p:!p)});
+    if(!keys.length){$("list").innerHTML='<div class="empty">아직 쓴 글이 없어요.<br>‘글쓰기’에서 지금 시간의 단어로 한 줄을 적어 보세요.</div>';return}
+    if(!shown.length){$("list").innerHTML='<div class="empty">이 구분에 해당하는 글이 없어요.</div>';return}
+    $("list").innerHTML=shown.map(function(k){
+      var e=db.entries[k];
+      return '<article class="entry" data-k="'+esc(k)+'"><header><span class="w">'+esc(e.word||wordForKey(k)[0])+(e.public?' <span class="badge">공개</span>':'')+'</span><span class="dt">'+label(k)+(e.saved?'':' · 임시 저장')+'</span></header>'+
+        '<div class="body">'+esc(e.text)+'</div>'+
+        '<div class="acts"><button class="btn sm" data-a="open">이어 쓰기</button><button class="btn sm" data-a="share">'+(e.public?'공개 카드 보기':'공개하기')+'</button><button class="btn sm" data-a="copy">제출용 복사</button><button class="btn sm warn" data-a="del">'+(pendingDel===k?'한 번 더 누르면 삭제':'삭제')+'</button></div></article>';
+    }).join("");
+  }
+  $("chips").addEventListener("click",function(ev){
+    var b=ev.target.closest(".chip");if(!b)return;
+    filter=b.getAttribute("data-f");renderMine();
+  });
+  $("list").addEventListener("click",function(ev){
+    var b=ev.target.closest("button[data-a]");if(!b)return;
+    var k=b.closest(".entry").getAttribute("data-k"),a=b.getAttribute("data-a");
+    if(a==="open"){curDate=datePart(k);curSlot=slotPart(k);show("write")}
+    else if(a==="share"){openShare(k)}
+    else if(a==="copy"){copyText(pack(k,db.entries[k]),function(ok){b.textContent=ok?"복사됨":"복사 실패";setTimeout(function(){b.textContent="제출용 복사"},1500)})}
+    else if(a==="del"){
+      if(pendingDel===k){delete db.entries[k];pendingDel=null;persist();renderMine();renderStreak()}
+      else{pendingDel=k;renderMine();setTimeout(function(){if(pendingDel===k){pendingDel=null;if(vM.style.display!=="none")renderMine()}},4000)}
+    }
+  });
+
+  renderStreak(); renderDay();
+});
+</script>
+
+<section id="notif" style="max-width:640px;margin:18px auto 40px;padding:14px 16px;border:1px solid rgba(128,128,128,.35);border-radius:12px;font:14px/1.6 'IBM Plex Sans KR',sans-serif">
+  <b>알림 설정</b>
+  <p id="n-state" style="margin:6px 0;color:gray"></p>
+  <button id="n-on" style="padding:8px 14px;border-radius:8px;border:1px solid gray;background:transparent;color:inherit;font:inherit">알림 켜기</button>
+  <button id="n-test" style="padding:8px 14px;border-radius:8px;border:1px solid gray;background:transparent;color:inherit;font:inherit;display:none">테스트 알림</button>
+  <div id="n-box" style="display:none;margin-top:10px">
+    <p style="margin:4px 0">아래 글자를 모두 복사해서 Claude에게 붙여 넣어 주세요. (알림을 보낼 주소예요)</p>
+    <textarea id="n-sub" readonly rows="4" style="width:100%;font:12px monospace"></textarea>
+    <button id="n-copy" style="margin-top:6px;padding:8px 14px;border-radius:8px;border:1px solid gray;background:transparent;color:inherit;font:inherit">복사</button>
+  </div>
+</section>
+<script>
+(function(){
+  var PUB="BPvUIZnoetZfBeM45Cgb94TZ1oSBEnGDlAbpXNQoIdLvek94Iq3NR3K3dpaRmxvTdTHSeTPvT0KdYLbD9xtHE7Y";
+  function $(i){return document.getElementById(i)}
+  function u8(b){var p="=".repeat((4-b.length%4)%4),s=(b+p).replace(/-/g,"+").replace(/_/g,"/"),r=atob(s),o=new Uint8Array(r.length);for(var i=0;i<r.length;i++)o[i]=r.charCodeAt(i);return o}
+  var standalone=window.navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
+  var st=$("n-state");
+  if(!("serviceWorker" in navigator)||!("PushManager" in window)){
+    st.textContent=standalone?"이 기기에서는 푸시 알림을 쓸 수 없어요. iOS 16.4 이상인지 확인해 주세요.":"먼저 Safari 공유 버튼 → '홈 화면에 추가'로 설치한 뒤, 홈 화면의 글감 아이콘으로 다시 열어 주세요.";
+    $("n-on").style.display="none";return;
+  }
+  navigator.serviceWorker.register("sw.js");
+  function show(sub){
+    $("n-box").style.display="block";$("n-sub").value=JSON.stringify(sub);$("n-test").style.display="inline-block";
+    st.textContent="알림이 켜져 있어요.";
+  }
+  navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription()}).then(function(s){if(s)show(s.toJSON())}).catch(function(){});
+  $("n-on").onclick=function(){
+    if(!standalone){st.textContent="홈 화면에 추가한 글감 아이콘으로 열어야 알림을 켤 수 있어요.";return}
+    Notification.requestPermission().then(function(p){
+      if(p!=="granted"){st.textContent="알림이 허용되지 않았어요. 설정 → 알림 → 글감에서 허용해 주세요.";return}
+      return navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(PUB)})}).then(function(s){show(s.toJSON())});
+    }).catch(function(e){st.textContent="실패: "+e.message});
+  };
+  $("n-test").onclick=function(){navigator.serviceWorker.ready.then(function(reg){reg.showNotification("오늘의 글감 · 테스트",{body:"이 알림이 보이면 팝업은 정상이에요.",icon:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAE/ElEQVR4Xu3dzWtcVRiA8ZmJ0Uw30jpDiR+kWLTa0gqGCqWI0C6tG1Fw4Uak0j9ALLpwpehCXJeKoFLcuLCWIurCj0BapS602ijdWGmwSEmim3wYMyOlMKQzUzO5z33v3Ll5fuvcOXfOfXLOSSCT8q6d4yUpqUrSC6VrDEiIAQkxICEGJMSAhBiQEAMSYkBCDEiIAQkxICEGJMSAhBiQEAMSYkBCDEiIAQkxICEGJMSAhBiQEAMSYkBCDEjILejqdTp39vQ6r1BCe/cdSnjlOpUz+Nt4u+mXDDIKD8h6+i40o9iA2uoJfSdaLbOZDwxo9Xswnb7I4BFE/RSWwa1rTau/b4POEiEBWU9+RDcUElCLO1cehD6F2IBUeOkH1Nq/QsPXurSeReonofQD0oZiQEIMSIgBCTEgIQYkxICEGJAQAxJiQEIMSIgBCTEgIQYkxICEGJAQAxJiQEIMSIgBCTEgIQYkxICEGJAQAxJiQEIy/YzEOLcOD09OfBz3+umaX1h87MBT6b5mv7gCCTEgIQYkxICEFOQQ3Sw1f/hxCs1EmIf2PFgul8Nevs8KEtDy8r+Hj7zU57m8iTMTJ4eHb5jnZqORz1tNwC0sXKXSvvw0ms3wUbNiQOHK5fZJbhqQete5AjUbrkDqTWc9pVJpZWWlt6sHgFtYrJGRkc4BFheXYkfNkAHFqlYNSEC16wq05Aqk3lSrt7mFKbmuZ6AlVyD1aPPm2zu/cm7u7x4vzz8P0bHqtS2dA8zO/hU7aoYMKFatdkfnADOzc7GjZsiAYtXrXVagGVcg9ajrFjYz4wqk3tTrNc9ASu6uO7d2XvzHlT+Tv2LOeAYKVK9t2bSp2jbA1asz8/MLgaNmy4ACjY3d3fnqv126HDhk5gwo0LZt93S++qXfpwOHzJwBBdpx370GpOR23N8tILcw9WJoaGj79rHCr0AD82c9lUrlu8lTvTy5nPv01Ptr3uGLR1/7ZuLbNb8sDzwDCTEgIQYkxICEDMwhulQqXZ6+gt7r4FhYWByUmx2YgBqNxpNPHx6Uad043MKEGJAQAxJiQEIMSIgBCTEgIQYkZGB+kfj/3n7r1Uf3P4JmIltHX3njy68msx0zhCuQEAMSYkBCDEhIQQ7R58//8s/SMpqJMHt2P1Cvd/mQl2IoSEDvffBRbp/Hm6+/fPDA/tzeHuQWJsSAhBiQEAMSYkBCDEiIAQkxICEGJKQgv4k+8sKzzz/3DJoJJeIKJMSAhBiQEAMSUpBDdFcXpi5emLqIpifMdFE+qqbIAU2e+f6ddz8Ma0DXuIUJMSAhBiTEgIQYkBADEmJAQgxIiAEJKfJvop94/OD4w7vR9AT77IuvT37yefAgsYoc0Ojo1tHRLv91Oz9++vnX/NxMMm5hQgxIiAEJMSAhBTlEHzt+4tjxE2gmlIgrkBADEmJAQgxIiAEJMSAhBiTEgIQYkBADEmJAQtIPaO++Q9fv6NzZ0+jWlJ7Ws2g9nbSkH5A2lJCAXIRyJW75yeLTOdzI+it6/kNWoFLphr02+j3oZlbPfOqnn+vKu3aOxz2AtnSC3oM6ZTbzsQH5s1gehH7fhgdkQ30Umk4WW1gbD0OZySCdPgSk4on6KUwbhAEJMSAhBiTEgIQYkBADEmJAQgxIiAEJMSAhBiTEgIQYkBADEmJAQgxIiAEJMSAhBiTEgIQYkBADEmJAQgxIyH+rZOtm07NHQAAAAABJRU5ErkJggg=="})})};
+  $("n-copy").onclick=function(){var t=$("n-sub");t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand("copy")}$("n-copy").textContent="복사됨"};
+})();
+</script>
+</body>
+</html>
