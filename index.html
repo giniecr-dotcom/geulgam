@@ -124,7 +124,7 @@ h1,h2,h3,p{margin:0;text-wrap:balance}
 </style>
     <section class="write">
       <label for="text">오늘의 글 (문장을 눌러 시작하거나, 단어만 보고 자유롭게)</label>
-      <textarea id="text" placeholder="이 단어를 보고 떠오르는 장면, 사람, 기분을 한두 문장부터 적어 보세요."></textarea>
+      <textarea id="text" name="geulgam-note" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="enter" data-lpignore="true" placeholder="이 단어를 보고 떠오르는 장면, 사람, 기분을 한두 문장부터 적어 보세요."></textarea>
       <div class="meter" id="meter"><i></i></div>
       <div class="tools">
         <span class="count" id="count">0자 / 목표 200자</span>
@@ -136,9 +136,9 @@ h1,h2,h3,p{margin:0;text-wrap:balance}
       </div>
     </section>
     <section class="me" aria-label="내 정보">
-      <div class="row"><label for="pen">필명</label><input id="pen" maxlength="12" autocomplete="off" placeholder="예: 느린 노을"><button type="button" class="btn sm" id="penpick">필명 추천</button></div>
+      <div class="row"><label for="pen">필명</label><input id="pen" name="geulgam-pen" maxlength="12" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="예: 느린 노을"><button type="button" class="btn sm" id="penpick">필명 추천</button></div>
       <p class="hint">공개 카드에는 필명만 들어가요. 본명이나 학번은 쓰지 마세요.</p>
-      <div class="row"><label for="name">이름 (선택)</label><input id="name" maxlength="20" autocomplete="off" placeholder="제출용 복사에만 들어가요"></div>
+      <div class="row"><label for="name">이름 (선택)</label><input id="name" name="geulgam-submit-label" maxlength="20" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="제출용 복사에만 들어가요"></div>
     </section>
     <p class="note" id="msg" aria-live="polite"></p>
   </main>
