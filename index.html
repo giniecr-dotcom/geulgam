@@ -515,7 +515,13 @@ fetch("words.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(f
     $("n-on").style.display="none";return;
   }
   navigator.serviceWorker.register("sw.js");
-  function show(sub){
+  var HOOK="https://geulgam-push.giniecr.workers.dev/subscribe";
+  function register(j){
+    return fetch(HOOK,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({subscription:j})}).then(function(r){
+      st.textContent=r.ok?"알림이 켜져 있어요. 정해진 시각에 글감이 도착해요.":"알림 서버 등록에 실패했어요. 잠시 뒤 다시 열어 주세요.";
+    }).catch(function(){st.textContent="알림 서버에 연결하지 못했어요. 인터넷을 확인해 주세요."});
+  }
+  function show(sub){register(sub);
     $("n-box").style.display="block";$("n-sub").value=JSON.stringify(sub);$("n-test").style.display="inline-block";
     st.textContent="알림이 켜져 있어요.";
   }
